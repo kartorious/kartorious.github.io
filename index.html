@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Predator Book — GPS Stand Log, Call Sequences &amp; Live Wind for Android</title>
+  <meta name="description" content="Offline-first Android predator hunting logbook for coyote, bobcat, fox, raccoon, and badger hunters. Track GPS stands, ordered call sequences, winning calls, live wind direction, and private hunt photos." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0b0e10;
+      --surface: #141a1e;
+      --surface-alt: #1b2328;
+      --border: #27333b;
+      --text: #eef3f6;
+      --muted: #9aaab5;
+      --accent: #f4a261;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #162127 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    nav { display: flex; gap: 20px; font-size: 0.95rem; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 64px 20px 44px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(244, 162, 97, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(244, 162, 97, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+      max-width: 580px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e10;
+      border-color: var(--accent);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .hero-art {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-art img {
+      width: 240px;
+      height: 240px;
+      border-radius: 36px;
+      border: 2px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .tier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .tier.pro {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(244, 162, 97, 0.08), var(--surface));
+    }
+    .price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 8px 0 14px;
+      color: var(--accent);
+    }
+    .tier ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .tier li::before {
+      content: "✓ ";
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 32px auto 0;
+      padding: 26px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .hero-art { order: -1; }
+      .hero-art img { width: 170px; height: 170px; border-radius: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="The Predator Book Icon" />
+      <span>The Predator Book</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#plans">Free &amp; Pro</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge">Built for Android Predator &amp; Thermal Hunters</span>
+        <h1>Track Every Stand, Call Sequence &amp; Harvest in the Field.</h1>
+        <p class="lead">
+          The Predator Book is an offline-first hunting logbook built for coyote, bobcat, fox,
+          raccoon, and badger hunters. Mark GPS kill pins, log ordered call sequences with winning-call
+          checkmarks, check live wind direction before approaching a stand, and protect your night vision
+          with OLED Red Mode.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#plans">View Free &amp; Pro Plans</a>
+          <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/icon.png" alt="The Predator Book Thermal Coyote Reticle Icon" />
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Field-Ready Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>GPS Stand &amp; Kill Tracking</h3>
+          <p>Drop pins at your live GPS or anywhere on the map for stands, sits, and kills across Coyote, Bobcat, Fox, Raccoon, and Badger.</p>
+        </div>
+        <div class="card">
+          <h3>Ordered Call Sequences &amp; Winners</h3>
+          <p>Log the exact order of calls you played during a sit and mark the winning call with a ✓ checkmark to track what pulls predators in.</p>
+        </div>
+        <div class="card">
+          <h3>Up to 500 Call Sounds &amp; Folders</h3>
+          <p>Organize your e-caller sounds by slot number and custom folders, bulk import CSV/TXT lists, and save reusable call presets.</p>
+        </div>
+        <div class="card">
+          <h3>Live Wind &amp; Scent Drift Cone</h3>
+          <p>Tap any saved stand pin before you drive in to view live wind speed, gusts, temperature, and downwind scent direction directly on the map.</p>
+        </div>
+        <div class="card">
+          <h3>Red Night Vision OLED Mode</h3>
+          <p>Switch to a full-screen red-and-black interface with red-tinted map tiles to preserve dark-adapted vision on thermal night hunts.</p>
+        </div>
+        <div class="card">
+          <h3>Private Gallery Hunt Photos</h3>
+          <p>Link unlimited harvest photos directly from your phone's private Gallery with zero duplicate storage bloat—your photos never leave your device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <h2>Free &amp; Pro Plans</h2>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Basic dark street map view &amp; GPS pin tracking</li>
+            <li>Up to 15 hunting stands</li>
+            <li>Up to 25 call sound slots &amp; ordered sequences</li>
+            <li>Monthly, Calendar Year &amp; All-Time harvest totals</li>
+            <li>Unlimited private phone-gallery hunt photos</li>
+            <li>Supported by one brief startup ad</li>
+          </ul>
+        </div>
+        <div class="tier pro">
+          <h3>The Predator Book Pro</h3>
+          <div class="price">$9.99 / year</div>
+          <ul>
+            <li>Zero ads — instant launch in the field</li>
+            <li>Unlimited hunting stands &amp; full 500-sound library</li>
+            <li>Hybrid Satellite + Street Names &amp; Topo map layers</li>
+            <li>Live Wind direction, speed, gusts &amp; downwind scent cone</li>
+            <li>Full-screen Red Night Vision OLED mode</li>
+            <li>Manage or cancel anytime via Google Play</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 The Predator Book (kartorious). Built for Android.</span>
+    <span>
+      <a href="privacy.html">Privacy Policy</a> &middot;
+      <a href="https://github.com/kartorious/kartorious.github.io/issues">Support</a>
+    </span>
+  </footer>
+</body>
+</html>
